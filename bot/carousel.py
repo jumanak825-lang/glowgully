@@ -1,77 +1,43 @@
-"""Carousel slides (1080x1350, 4:5 - the tallest size Instagram feed shows). Same script as the reel."""
-import random
+"""Carousel slides (1080x1350, 4:5 - the tallest size Instagram feed shows) in the Night rose look.
+Same script as the reel: hook, 3 points, call to action."""
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import ImageDraw
 
-from .render import INK, PALETTES, _centered, _fit, _font, _pill
+from . import theme
 
 W, H = 1080, 1350
 
 
-def _bg(top, bottom) -> Image.Image:
-    mask = Image.linear_gradient("L").resize((W, H))
-    return Image.composite(Image.new("RGB", (W, H), bottom), Image.new("RGB", (W, H), top), mask)
-
-
-def _card(base, product, brand, accent, box) -> None:
-    x0, y0, x1, y1 = box
-    shadow = Image.new("L", (W, H), 0)
-    ImageDraw.Draw(shadow).rounded_rectangle((x0 + 8, y0 + 18, x1 + 8, y1 + 18), 48, fill=80)
-    base.paste(Image.new("RGB", (W, H), (120, 80, 100)), (0, 0), shadow.filter(ImageFilter.GaussianBlur(24)))
-    draw = ImageDraw.Draw(base)
-    draw.rounded_rectangle(box, 48, fill=(255, 255, 255))
-    if product is not None:
-        img = product.copy()
-        img.thumbnail((x1 - x0 - 70, y1 - y0 - 70), Image.LANCZOS)
-        base.paste(img, (x0 + (x1 - x0 - img.width) // 2, y0 + (y1 - y0 - img.height) // 2), img)
-    else:
-        font, lines = _fit(draw, brand, x1 - x0 - 100, (y1 - y0) - 100, 120, 50)
-        _centered(draw, lines, font, (y0 + y1) / 2 - len(lines) * font.size * 0.61, accent)
-
-
-def _footer(draw, brand, price, idx, total, accent) -> None:
-    footer = brand + (f"   |   Rs. {price:,}" if isinstance(price, (int, float)) and price else "")
-    f = _font(32, False)
-    draw.text(((W - draw.textlength(footer, font=f)) / 2, 1235), footer, font=f, fill=(70, 60, 75))
-    for i in range(total):
-        cx = W / 2 + (i - (total - 1) / 2) * 28
-        r = 7 if i == idx else 5
-        draw.ellipse((cx - r, 1300 - r, cx + r, 1300 + r), fill=accent if i == idx else (255, 255, 255))
-
-
 def make_slides(item: dict, product_img, out_dir: Path, cfg: dict, seed: str = "") -> list[Path]:
     s = item["script"]
-    top, bottom, accent = random.Random(seed or item["product_name"]).choice(PALETTES)
     slides = [("hook", s["hook"])] + [("point", p) for p in s["points"]] + [("cta", s["cta"])]
     out_dir.mkdir(parents=True, exist_ok=True)
     paths = []
     for i, (kind, text) in enumerate(slides):
-        img = _bg(top, bottom)
+        img = theme.background(W, H)
         draw = ImageDraw.Draw(img)
         if kind == "hook":
-            _card(img, product_img, item["brand"], accent, (150, 150, 930, 830))
-            draw = ImageDraw.Draw(img)
-            font, lines = _fit(draw, text, 900, 250, 92, 50)
-            _centered(draw, lines, font, 880, INK)
-            sw = _font(34)
-            draw.text((W - 80 - draw.textlength("Swipe  >", font=sw), 1160), "Swipe  >", font=sw, fill=accent)
+            theme.card(img, product_img, item["brand"], (170, 160, 910, 820), radius=48)
+            font, lines = theme.fit(draw, text, 920, 250, 96, 52)
+            theme.text_lines(img, lines, font, 880)
+            sw = theme.sans(32)
+            draw.text((W - 80 - draw.textlength("Swipe  >", font=sw), 1165), "Swipe  >", font=sw, fill=theme.ROSE_BOT)
         elif kind == "point":
-            _card(img, product_img, item["brand"], accent, (200, 150, 880, 790))
-            draw = ImageDraw.Draw(img)
-            _pill(draw, str(i), 870, _font(40), accent, (255, 255, 255), pad_x=26, pad_y=10)
-            font, lines = _fit(draw, text, 900, 250, 84, 46)
-            _centered(draw, lines, font, 935, INK)
+            theme.card(img, product_img, item["brand"], (230, 160, 850, 760), radius=44)
+            theme.pill(img, str(i), 850, theme.sans(38, bold=True), pad_x=22, pad_y=8)
+            font, lines = theme.fit(draw, text, 920, 250, 86, 48)
+            theme.text_lines(img, lines, font, 915, gradient=False)
         else:
-            _card(img, product_img, item["brand"], accent, (200, 150, 880, 790))
-            draw = ImageDraw.Draw(img)
-            font, lines = _fit(draw, text, 900, 200, 84, 48)
-            end = _centered(draw, lines, font, 850, INK)
-            _pill(draw, "Link in bio", end + 60, _font(52), accent, (255, 255, 255), pad_x=48, pad_y=20)
+            theme.card(img, product_img, item["brand"], (230, 160, 850, 760), radius=44)
+            font, lines = theme.fit(draw, text, 920, 200, 86, 50)
+            end = theme.text_lines(img, lines, font, 835)
+            theme.pill(img, "Link in bio", end + 55, theme.sans(48, bold=True), pad_x=46, pad_y=16)
         # Disclosure ON the image itself, every slide (ASCI)
-        _pill(draw, cfg["disclosure_slide"], 75, _font(30, False), (30, 28, 36), (255, 255, 255))
-        _footer(draw, item["brand"], item.get("price_inr"), i, len(slides), accent)
+        theme.pill(img, cfg["disclosure_slide"], 78, theme.sans(28), rose=False, pad_x=28, pad_y=10)
+        theme.footer(img, 1225, item["brand"], item.get("price_inr"), 32)
+        theme.dots(img, 1295, len(slides), i, gap=28)
         path = out_dir / f"{i + 1}.jpg"
-        img.save(path, "JPEG", quality=88, optimize=True)  # Instagram API requires JPEG
+        img.save(path, "JPEG", quality=90, optimize=True)  # Instagram API requires JPEG
         paths.append(path)
     return paths
