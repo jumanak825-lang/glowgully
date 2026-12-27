@@ -16,11 +16,17 @@ DARK = (42, 15, 28)
 
 
 def serif(size: int) -> ImageFont.FreeTypeFont:
-    return ImageFont.truetype(str(FONTS / "Marcellus-Regular.ttf"), size)
+    """Bodoni Moda Italic (display optical size) - same as the website."""
+    f = ImageFont.truetype(str(FONTS / "BodoniModa-Italic.ttf"), size)
+    f.set_variation_by_axes([600, 18])  # [weight, optical size]: sturdy hairlines for phone screens
+    return f
 
 
 def sans(size: int, bold: bool = False) -> ImageFont.FreeTypeFont:
-    return ImageFont.truetype(str(FONTS / ("Poppins-Bold.ttf" if bold else "Poppins-SemiBold.ttf")), size)
+    """Jost (Futura-style) - same as the website."""
+    f = ImageFont.truetype(str(FONTS / "Jost.ttf"), size)
+    f.set_variation_by_axes([600 if bold else 500])
+    return f
 
 
 def wrap(draw, text: str, font, max_w: int) -> list[str]:
@@ -64,8 +70,8 @@ def background(w: int, h: int) -> Image.Image:
     return img
 
 
-def text_lines(img, lines, font, top, gradient=True, color=BLUSH, spacing=1.18) -> float:
-    """Centred lines; rose-gold gradient by default. Returns the y below the last line."""
+def text_lines(img, lines, font, top, gradient=False, color=ROSE_TOP, spacing=1.18) -> float:
+    """Centred lines in solid cream-rose (gradient optional). Returns the y below the last line."""
     w = img.width
     draw = ImageDraw.Draw(img)
     y = top
@@ -90,16 +96,12 @@ def pill(img, text, cy, font, rose=True, pad_x=34, pad_y=14) -> None:
     tw = draw.textlength(text, font=font)
     x0, x1 = (img.width - tw) / 2 - pad_x, (img.width + tw) / 2 + pad_x
     y0, y1 = cy - font.size / 2 - pad_y, cy + font.size / 2 + pad_y + 6
-    r = (y1 - y0) / 2
+    r = 6
     if rose:
-        mask = Image.new("L", img.size, 0)
-        ImageDraw.Draw(mask).rounded_rectangle((x0, y0, x1, y1), r, fill=255)
-        canvas = Image.new("RGB", img.size, ROSE_BOT)
-        canvas.paste(_vgrad(int(x1 - x0) + 2, int(y1 - y0) + 2), (int(x0), int(y0)))
-        img.paste(canvas, (0, 0), mask)
+        draw.rounded_rectangle((x0, y0, x1, y1), r, fill=ROSE_TOP)
         fg = DARK
     else:
-        draw.rounded_rectangle((x0, y0, x1, y1), r, fill=PANEL, outline=ROSE_BOT, width=3)
+        draw.rounded_rectangle((x0, y0, x1, y1), r, fill=PANEL, outline=LINE, width=3)
         fg = BLUSH
     ImageDraw.Draw(img).text(((img.width - tw) / 2, y0 + pad_y - 2), text, font=font, fill=fg)
 
@@ -108,13 +110,9 @@ def card(img, product, brand, box, radius=56) -> None:
     """Product on a card whose colour matches the photo's edge, with a rose-gold rim and glow."""
     x0, y0, x1, y1 = box
     glow = Image.new("L", img.size, 0)
-    ImageDraw.Draw(glow).rounded_rectangle((x0 - 10, y0 - 10, x1 + 10, y1 + 10), radius + 10, fill=150)
-    img.paste(Image.new("RGB", img.size, ROSE_BOT), (0, 0), glow.filter(ImageFilter.GaussianBlur(38)))
-    rim = Image.new("L", img.size, 0)
-    ImageDraw.Draw(rim).rounded_rectangle((x0 - 6, y0 - 6, x1 + 6, y1 + 6), radius + 6, fill=255)
-    canvas = Image.new("RGB", img.size, ROSE_BOT)
-    canvas.paste(_vgrad(x1 - x0 + 14, y1 - y0 + 14), (x0 - 7, y0 - 7))
-    img.paste(canvas, (0, 0), rim)
+    ImageDraw.Draw(glow).rounded_rectangle((x0 - 10, y0 - 10, x1 + 10, y1 + 10), radius + 10, fill=90)
+    img.paste(Image.new("RGB", img.size, ROSE_BOT), (0, 0), glow.filter(ImageFilter.GaussianBlur(44)))
+    ImageDraw.Draw(img).rounded_rectangle((x0 - 3, y0 - 3, x1 + 3, y1 + 3), radius + 3, fill=ROSE_TOP)
     fill = (255, 255, 255)
     if product is not None:
         px = product.getpixel((3, 3))

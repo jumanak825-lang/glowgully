@@ -19,7 +19,7 @@ def scene_image(product_img, text, kind, idx, total, brand, price, disclosure) -
     """One reel frame in the Night rose look. idx = scene position (0 = hook, 1-3 = points, last = cta).
     Everything sits inside the Reels safe zone (Instagram's UI covers the top and bottom)."""
     img = theme.background(W, H)
-    theme.card(img, product_img, brand, (170, 400, 910, 1060))
+    theme.card(img, product_img, brand, (170, 400, 910, 1060), radius=12)
     draw = ImageDraw.Draw(img)
 
     # Legal disclosure - visible for the whole reel (ASCI / CCPA)
@@ -27,15 +27,15 @@ def scene_image(product_img, text, kind, idx, total, brand, price, disclosure) -
 
     if kind == "point":
         theme.pill(img, str(idx), 1150, theme.sans(40, bold=True), pad_x=24, pad_y=8)
-        font, lines = theme.fit(draw, text, 860, 250, 82, 50)
-        theme.text_lines(img, lines, font, 1215, gradient=False)
+        font, lines = theme.fit(draw, text, 860, 250, 76, 48, face=theme.sans)
+        theme.text_lines(img, lines, font, 1215, color=theme.BLUSH)
     elif kind == "hook":
         font, lines = theme.fit(draw, text, 860, 330, 100, 58)
         theme.text_lines(img, lines, font, 1120)
     else:  # cta
         font, lines = theme.fit(draw, text, 860, 200, 86, 54)
         end = theme.text_lines(img, lines, font, 1115)
-        theme.pill(img, "Link in bio", end + 50, theme.sans(48, bold=True), pad_x=46, pad_y=16)
+        theme.pill(img, "Link in bio", end + 75, theme.sans(48, bold=True), pad_x=46, pad_y=16)
 
     theme.footer(img, 1490, brand, price, 36)
     theme.dots(img, 1575, total, idx)
