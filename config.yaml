@@ -41,9 +41,16 @@ affiliate_links: {}
 tts_voice: "en-IN-NeerjaNeural"
 tts_rate: "+8%"
 
+# Post formats. Every draft is made as BOTH a reel and a carousel; you choose when approving:
+#   reply YES (uses default_format), YES REEL, or YES CAROUSEL
+# default_format: reel | carousel | alternate (switches each post)
+default_format: alternate
+
 # Legal disclosures - required on EVERY post (ASCI + CCPA). Do not remove.
 disclosure_video: "AD  |  Affiliate link  |  AI voice"
-disclosure_caption: "#ad #affiliate - I earn a commission if you buy through my link, at no extra cost to you. Voiceover is AI-generated. Product details are from the brand's official page."
+disclosure_slide: "AD  |  Affiliate link"
+disclosure_caption: "#ad #affiliate - I earn a commission if you buy through my link, at no extra cost to you. Product details are from the brand's official page."
+ai_note_reel: "Voiceover is AI-generated."
 
 # Tell Instagram the reel contains AI-generated content (AI voice) via the API flag
 ai_label_api_flag: true

@@ -17,32 +17,36 @@ SUBJECT_TAG = re.compile(r"\[Approve #([0-9a-f]{6})\]")
 URL = re.compile(r"https?://\S+")
 
 
-def send(subject: str, body: str, attachment: Path | None = None) -> None:
+def send(subject: str, body: str, attachments: list[Path] | None = None) -> None:
     bot, pwd, to = secret("BOT_EMAIL"), secret("BOT_EMAIL_APP_PASSWORD"), secret("APPROVER_EMAIL")
     msg = EmailMessage()
     msg["From"], msg["To"], msg["Subject"] = bot, to, subject
     msg.set_content(body)
-    if attachment and attachment.exists():
-        msg.add_attachment(attachment.read_bytes(), maintype="video", subtype="mp4", filename=attachment.name)
+    for a in attachments or []:
+        if a.exists():
+            main, sub = ("video", "mp4") if a.suffix == ".mp4" else ("image", "jpeg")
+            msg.add_attachment(a.read_bytes(), maintype=main, subtype=sub, filename=a.name)
     with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=60) as s:
         s.login(bot, pwd)
         s.send_message(msg)
 
 
-def send_draft(draft: dict, video: Path) -> None:
+def send_draft(draft: dict, planned: str, caption_preview: str, video: Path, slides: list[Path]) -> None:
     p, s = draft["product"], draft["product"]["script"]
     link = draft.get("affiliate_link")
     link_line = (
         f"Affiliate link: {link}"
         if link
-        else "Affiliate link: NOT SET - reply  YES <your affiliate link>  (make it in your affiliate dashboard)"
+        else "Affiliate link: NOT SET - add it to your reply, e.g.  YES https://your-affiliate-link"
     )
-    body = f"""New reel ready for approval. The video is attached.
+    body = f"""New post ready for approval. Attached: the reel (.mp4) and the carousel slides (1.jpg - {len(slides)}.jpg).
 
 REPLY WITH ONE OF:
-  YES                      -> post it now
-  YES https://your-link    -> post it, using this affiliate link
-  NO                       -> drop it
+  YES               -> post as {planned.upper()} (today's planned format)
+  YES REEL          -> post the reel
+  YES CAROUSEL      -> post the carousel
+  NO                -> drop it
+Add your affiliate link anywhere in the reply to use it, e.g.  YES CAROUSEL https://your-link
 
 Product: {p['brand']} - {p['product_name']}
 Price:   {('Rs. ' + str(p['price_inr'])) if p.get('price_inr') else 'not shown'}
@@ -55,17 +59,17 @@ Sources: {', '.join(p.get('trend_sources', []))}
 Facts used (check these against the brand page):
 {chr(10).join('  - ' + f for f in p.get('key_facts', []))}
 
-Voiceover:
+Voiceover (reel):
 {chr(10).join('  ' + v for v in s['voiceover'])}
 
-Caption that will be posted:
+Caption ({planned}; N = item number on your link page):
 ----------------------------------------
-{draft['caption']}
+{caption_preview}
 ----------------------------------------
 You are legally responsible for what's posted - if anything looks wrong or exaggerated, reply NO.
 Drafts expire if unanswered.
 """
-    send(f"[Approve #{draft['id']}] {p['brand']} - {p['product_name']}", body, video)
+    send(f"[Approve #{draft['id']}] {p['brand']} - {p['product_name']}", body, [video, *slides])
 
 
 def _plain_body(msg) -> str:
@@ -95,7 +99,7 @@ def _trusted(msg, approver: str) -> bool:
 
 
 def fetch_decisions() -> list[dict]:
-    """Unread replies from you -> [{'id', 'decision': 'yes'|'no', 'link'}]."""
+    """Unread replies from you -> [{'id', 'decision': 'yes'|'no', 'format', 'link'}]."""
     bot, pwd, approver = secret("BOT_EMAIL"), secret("BOT_EMAIL_APP_PASSWORD"), secret("APPROVER_EMAIL")
     out = []
     with imaplib.IMAP4_SSL("imap.gmail.com") as im:
@@ -112,7 +116,11 @@ def fetch_decisions() -> list[dict]:
             first = text.split()[0].strip(".,!").lower() if text.split() else ""
             if first in ("yes", "y", "approve", "ok", "post"):
                 link = URL.search(text)
-                out.append({"id": tag.group(1), "decision": "yes", "link": link.group(0).rstrip(".,)") if link else None})
+                head = URL.sub(" ", text).lower().split()[:4]
+                fmt = "carousel" if any(w.startswith("carousel") for w in head) else (
+                    "reel" if any(w.startswith("reel") or w == "video" for w in head) else None)
+                out.append({"id": tag.group(1), "decision": "yes", "format": fmt,
+                            "link": link.group(0).rstrip(".,)") if link else None})
             elif first in ("no", "n", "reject", "skip"):
-                out.append({"id": tag.group(1), "decision": "no", "link": None})
+                out.append({"id": tag.group(1), "decision": "no", "format": None, "link": None})
     return out

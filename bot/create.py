@@ -1,26 +1,15 @@
-"""Daily job: research products -> write compliant scripts -> render reels -> email them to you for approval.
+"""Daily job: research products -> write compliant scripts -> render reel + carousel -> email for approval.
 
     python -m bot.create            # full run (sends email)
-    python -m bot.create --local    # no email; just renders into out/ so you can watch it
+    python -m bot.create --local    # no email; just renders into out/ so you can look at it
 """
 import argparse
 import os
 import secrets
 import traceback
 
-from . import config, discover, emailer, links, media, render
+from . import captions, carousel, config, discover, emailer, links, media, render
 from . import state as st
-
-
-def build_caption(item: dict, cfg: dict) -> str:
-    tags = " ".join(item.get("hashtags", [])[:12])
-    return (
-        "#ad | Affiliate link | AI voiceover\n\n"
-        f"{item['caption'].strip()}\n\n"
-        "\U0001F6CD\ufe0f Shop it: link in bio -> item #{NUMBER}\n\n"
-        f"{cfg['disclosure_caption']}\n\n"
-        f"{tags}"
-    )
 
 
 def main() -> None:
@@ -34,7 +23,8 @@ def main() -> None:
     if not items:
         print("No compliant products found this run.")
         if not args.local:
-            emailer.send("[Bot] No draft today", "The agent found no product that passed the compliance checks.")
+            emailer.send("[Glow Gully] No draft today",
+                         "The agent found no product that passed the compliance checks.")
         return
 
     for item in items:
@@ -43,6 +33,7 @@ def main() -> None:
             img, img_url = media.product_image(item["product_url"])
             video = config.OUT / f"{did}.mp4"
             secs = render.make_reel(item, img, video, cfg, seed=did)
+            slides = carousel.make_slides(item, img, config.OUT / did, cfg, seed=did)
             draft = {
                 "id": did,
                 "status": "pending",
@@ -50,17 +41,18 @@ def main() -> None:
                 "product": item,
                 "image_url": img_url,
                 "affiliate_link": links.build(item["product_url"], cfg),
-                "caption": build_caption(item, cfg),
                 "video_file": video.name,
+                "slides": [f"{did}/{p.name}" for p in slides],
                 "duration": round(secs, 1),
                 "run_id": os.environ.get("GITHUB_RUN_ID"),
             }
             state["drafts"][did] = draft
             st.save(state)  # save before emailing so a reply can never arrive for an unknown draft
-            print(f"Draft {did}: {item['brand']} - {item['product_name']} ({secs:.1f}s) -> {video}")
+            print(f"Draft {did}: {item['brand']} - {item['product_name']} "
+                  f"(reel {secs:.1f}s + {len(slides)}-slide carousel)")
             if not args.local:
-                preview = dict(draft, caption=draft["caption"].replace("{NUMBER}", "N"))
-                emailer.send_draft(preview, video)
+                fmt = captions.planned_format(state, cfg)
+                emailer.send_draft(draft, fmt, captions.build(draft, fmt, "N", cfg), video, slides)
         except Exception:
             traceback.print_exc()
             print(f"Failed to make draft for {item.get('product_name')}")

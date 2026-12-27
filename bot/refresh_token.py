@@ -13,7 +13,7 @@ def main() -> None:
     try:
         data = instagram.refresh_token(cfg)
     except Exception as e:
-        emailer.send("[Bot] Instagram token refresh FAILED",
+        emailer.send("[Glow Gully] Instagram token refresh FAILED",
                      f"Posting will stop when the token expires. Create a new token (see README step 4).\n\n{e}")
         raise
     days = int(data.get("expires_in", 0)) // 86400

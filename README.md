@@ -1,4 +1,4 @@
-# Glow Gully - beauty Reels on autopilot (with your approval)
+# Glow Gully - faceless beauty Reels & carousels on autopilot (with your approval)
 
 Every morning a cloud job:
 
@@ -6,11 +6,16 @@ Every morning a cloud job:
    only from brands with affiliate programmes you list in `config.yaml`.
 2. **Writes** a 20-25 s Reel script from the brand's official page, then runs it through a
    **compliance filter** (CCPA / ASCI / Drugs & Magic Remedies Act / Cosmetics Rules wording).
-3. **Renders** a 1080x1920 Reel with the product photo, captions, AI voiceover and an on-screen
-   `AD | Affiliate link | AI voice` label.
-4. **Emails it to you.** Reply `YES`, `YES https://your-affiliate-link` or `NO`.
-5. Within 30 minutes of your YES it **posts the Reel** via Instagram's official API and adds the
+3. **Renders both formats** from the same script:
+   - a 1080x1920 **Reel** with the product photo, captions, AI voiceover and an on-screen `AD | Affiliate link | AI voice` label
+   - a 5-slide 1080x1350 **carousel** with `AD | Affiliate link` on every slide
+4. **Emails both to you.** Reply `YES` (planned format), `YES REEL`, `YES CAROUSEL` or `NO`.
+   Add your affiliate link to the reply if it wasn't made automatically.
+5. Within 30 minutes of your YES it **posts** via Instagram's official API and adds the
    product to your **link-in-bio page**.
+
+Faceless by design: no real or AI-generated person. An AI "person" would need prominent AI labelling,
+counts as an endorser under the CCPA guidelines, and can't truthfully claim to have used anything.
 
 Runs free on GitHub Actions - your laptop can be off. Claude runs on your Claude subscription (no API bill).
 
@@ -79,16 +84,17 @@ Actions > **Create draft reel** > **Run workflow**. Check your email in about 10
 ---
 
 ## Daily use
-- 07:00 IST: draft email arrives with the video attached.
-- Watch it, check the facts against the brand page link in the email, then reply:
-  - `YES` - post it (uses the auto-made affiliate link)
-  - `YES https://your-link` - post it with this link
+- 07:00 IST: draft email arrives with the reel and the carousel slides attached.
+- Look at them, check the facts against the brand page link in the email, then reply:
+  - `YES` - post today's planned format (`default_format` in config.yaml; `alternate` switches reel/carousel)
+  - `YES REEL` or `YES CAROUSEL` - choose the format
+  - add `https://your-link` anywhere in the reply to use that affiliate link
   - `NO` - drop it
 - Unanswered drafts expire after 48 h.
 - You get an email when it's live, or if posting fails.
 
 ## Changing things - `config.yaml`
-`drafts_per_run`, `brands`, `tts_voice`, disclosure texts, banned phrases. For background music, drop
+`drafts_per_run`, `default_format`, `brands`, `tts_voice`, disclosure texts, banned phrases. For background music, drop
 royalty-free `.mp3` files into `assets/music/`. Only use music you have the rights to.
 
 ## Test locally
@@ -101,7 +107,7 @@ copy .env.example .env   (fill it in)
 
 ## Legal guardrails built in (India)
 - Disclosure on **every** post: first line of the caption, plus an on-screen label for the whole reel
-  (ASCI says a bio-only disclosure is not enough).
+  and on every carousel slide (ASCI says a bio-only disclosure is not enough).
 - No first-person "I tried / I use" claims: the page is a curator, not a reviewer (CCPA endorsement guidelines).
 - Banned cosmetic claims filter: cure, heal, permanent, fairness/whitening, hair regrowth, "clinically
   proven", "dermatologist recommended", "100%", "chemical-free", "#1 in India", etc.

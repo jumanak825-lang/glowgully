@@ -57,7 +57,10 @@ def publish_reel(video: Path, caption: str, cfg: dict, log=print) -> dict:
     data = video.read_bytes()
     _check(requests.post(upload_uri, data=data, timeout=600, headers={
         "Authorization": f"OAuth {token}", "offset": "0", "file_size": str(len(data))}))
+    return _wait_and_publish(base, uid, cid, token)
 
+
+def _wait_and_publish(base, uid, cid, token) -> dict:
     for _ in range(60):  # up to ~10 minutes of processing
         status = _check(requests.get(f"{base}/{cid}", params={"fields": "status_code,status",
                                                               "access_token": token}, timeout=30))
@@ -68,7 +71,6 @@ def publish_reel(video: Path, caption: str, cfg: dict, log=print) -> dict:
         time.sleep(10)
     else:
         raise InstagramError("processing timed out")
-
     published = _check(requests.post(f"{base}/{uid}/media_publish",
                                      data={"creation_id": cid, "access_token": token}, timeout=60))
     try:  # already live at this point - never let this lookup trigger a duplicate retry
@@ -77,6 +79,20 @@ def publish_reel(video: Path, caption: str, cfg: dict, log=print) -> dict:
     except Exception:
         info = {}
     return {"media_id": published["id"], "permalink": info.get("permalink")}
+
+
+def publish_carousel(image_urls: list[str], caption: str, cfg: dict) -> dict:
+    """image_urls must be public JPEG URLs (the bot hosts them on your GitHub Pages site)."""
+    token, uid, base = secret("IG_ACCESS_TOKEN"), secret("IG_USER_ID"), _base(cfg)
+    children = []
+    for url in image_urls:
+        item = _check(requests.post(f"{base}/{uid}/media", data={
+            "image_url": url, "is_carousel_item": "true", "access_token": token}, timeout=60))
+        children.append(item["id"])
+    container = _check(requests.post(f"{base}/{uid}/media", data={
+        "media_type": "CAROUSEL", "children": ",".join(children), "caption": caption,
+        "access_token": token}, timeout=60))
+    return _wait_and_publish(base, uid, container["id"], token)
 
 
 def refresh_token(cfg) -> dict:
