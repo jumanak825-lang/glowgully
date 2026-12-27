@@ -7,7 +7,7 @@ from urllib.parse import urljoin
 import requests
 from PIL import Image
 
-UA = {"User-Agent": "Mozilla/5.0 (compatible; BeautyFindsBot/1.0; product preview)"}
+UA = {"User-Agent": "Mozilla/5.0 (compatible; GlowGullyBot/1.0; product preview)"}
 
 
 def _shopify_image(url: str) -> str | None:

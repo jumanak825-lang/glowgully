@@ -1,4 +1,4 @@
-# Insta Affiliate Bot - beauty Reels on autopilot (with your approval)
+# Glow Gully - beauty Reels on autopilot (with your approval)
 
 Every morning a cloud job:
 
@@ -63,7 +63,7 @@ The app can stay in Development mode - you only post to your own account, so no 
 | `GH_PAT` *(optional)* | a fine-grained GitHub token with "Secrets: read & write" on this repo, so the weekly token refresh can update `IG_ACCESS_TOKEN` itself |
 
 3. **Settings > Pages**: Source "Deploy from a branch", branch `main`, folder `/docs`.
-   Your link page will be at `https://<github-user>.github.io/<repo>/`. **Put that URL in your Instagram bio.**
+   Your link page will be at `https://jumanak825-lang.github.io/glowgully/`. **Put that URL in your Instagram bio.**
 4. **Actions** tab > enable workflows.
 
 ### 6. Affiliate programmes

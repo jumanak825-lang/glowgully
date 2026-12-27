@@ -4,7 +4,7 @@
 
 niche: "beauty and skincare"
 market: "India"
-page_name: "Beauty Finds"          # shown on your link-in-bio page
+page_name: "Glow Gully"            # shown on your link-in-bio page
 
 # How many products the agent researches per run, and how many become drafts
 candidates_per_run: 4
