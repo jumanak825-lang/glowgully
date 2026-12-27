@@ -4,15 +4,16 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 from .config import FONTS
 
-WINE = (28, 10, 20)
-GLOW = (92, 26, 59)
-PANEL = (42, 18, 32)
-LINE = (77, 35, 56)
-ROSE_TOP = (255, 217, 201)
-ROSE_BOT = (227, 154, 152)
+# Maroon-led, wine-rose shade (matches the website)
+WINE = (69, 16, 29)        # base maroon  #45101d
+GLOW = (142, 42, 71)       # wine-rose glow  #8e2a47
+PANEL = (82, 21, 38)       # #521526
+LINE = (135, 48, 73)       # #873049
+ROSE_TOP = (255, 220, 216) # #ffdcd8
+ROSE_BOT = (236, 159, 166) # #ec9fa6
 BLUSH = (248, 230, 234)
-MUTED = (201, 163, 174)
-DARK = (42, 15, 28)
+MUTED = (227, 184, 194)    # #e3b8c2
+DARK = (50, 10, 21)
 
 
 def serif(size: int) -> ImageFont.FreeTypeFont:

@@ -7,6 +7,7 @@ market: "India"
 page_name: "Glow Gully"            # shown on your link-in-bio page
 instagram_handle: "glowgully"      # your Instagram username (for the Follow button)
 site_url: ""                       # leave empty for the GitHub Pages address, or put your own domain
+site_palette: "maroon"             # website colours: maroon (wine-rose maroon, default) | frame | bands
 
 # How many products the agent researches per run, and how many become drafts
 candidates_per_run: 4

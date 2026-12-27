@@ -95,7 +95,8 @@ def render(products: list[dict], cfg: dict, extra_head: str = "") -> str:
         "__DATA__": js(products),
     }.items():
         html = html.replace(key, val)
-    return html.replace("<body>", f'<body data-updated="{updated}">', 1)
+    palette = cfg.get("site_palette", "frame")
+    return html.replace('<body class="__PALETTE__">', f'<body class="pal-{escape(palette)}" data-updated="{updated}">', 1)
 
 
 def build(state: dict, cfg: dict) -> None:

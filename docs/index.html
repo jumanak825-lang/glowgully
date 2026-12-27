@@ -6,7 +6,7 @@
 <title>Glow Gully - shop the reels</title>
 
 <meta name="description" content="Glow Gully: every trending beauty product from our Instagram reels, numbered, with prices and shop links.">
-<meta name="theme-color" content="#1c0a14">
+<meta name="theme-color" content="#45101d">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Glow Gully - shop the reels">
 <meta property="og:description" content="Every trending beauty product from our reels, numbered. Find yours by the number in the reel.">
@@ -17,7 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "Glow Gully - shop the reels", "itemListElement": []}</script>
 <style>
-:root{color-scheme:dark;--wine:#1c0a14;--deep:#2a1220;--plum:#5c1a3b;--line:#4d2338;--rose:#e39a98;--rose2:#ffd9c9;--ink:#f8e6ea;--muted:#c9a3ae}
+:root{color-scheme:dark;--wine:#1c0a14;--deep:#2a1220;--plum:#5c1a3b;--line:#4d2338;--rose:#e39a98;--rose2:#ffd9c9;--ink:#f8e6ea;--muted:#c9a3ae;--maroon:#7b1626;--maroon2:#4d0c18;--maroon3:#33070f;--marq1:rgba(92,26,59,.9);--marq2:rgba(42,18,32,.95);--toolbg:rgba(28,10,20,.93);--qvbg:var(--deep);--band-top:transparent;--band-about:transparent;--band-foot:transparent}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:150px}
 body{margin:0;background:var(--wine);color:var(--ink);font:16px/1.55 Jost,"Futura","Century Gothic",system-ui,sans-serif;overflow-x:clip}
@@ -48,7 +48,7 @@ nav.top .lk button:hover{color:var(--ink)}
 .count{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:999px;background:var(--rose);color:#2a0f1c;font-size:12px;font-weight:700;padding:0 5px;margin-left:4px}
 
 /* marquee hero */
-.marq{position:relative;margin:10px auto 54px;max-width:1080px;border-radius:6px;padding:64px 44px 54px;text-align:center;background:radial-gradient(ellipse at 50% 30%,rgba(92,26,59,.9),rgba(42,18,32,.95) 70%);border:2px solid var(--rose);box-shadow:0 0 0 10px var(--deep),0 0 0 12px var(--line),0 30px 80px -30px rgba(227,154,152,.45)}
+.marq{position:relative;margin:10px auto 54px;max-width:1080px;border-radius:6px;padding:64px 44px 54px;text-align:center;background:radial-gradient(ellipse at 50% 30%,var(--marq1),var(--marq2) 70%);border:2px solid var(--rose);box-shadow:0 0 0 10px var(--deep),0 0 0 12px var(--line),0 30px 80px -30px rgba(227,154,152,.45)}
 .bulb{position:absolute;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff 0,#ffe8d6 40%,#f2b8a8 100%);box-shadow:0 0 16px 4px rgba(255,214,190,.75);translate:-50% -50%}
 .bulb.tw{animation:tw 2.6s ease-in-out infinite}
 @keyframes tw{50%{opacity:.35}}
@@ -71,7 +71,7 @@ nav.top .lk button:hover{color:var(--ink)}
 .empty-hero{color:var(--muted);font-size:18px;margin:10px 0 0}
 
 /* toolbar */
-.tools{position:sticky;top:0;z-index:20;background:rgba(28,10,20,.93);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-block:1px solid var(--line)}
+.tools{position:sticky;top:0;z-index:20;background:var(--toolbg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-block:1px solid var(--line)}
 .tools .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-block:12px}
 .search{flex:1 1 260px;display:flex;align-items:center;gap:8px;background:var(--deep);border:1px solid var(--line);border-radius:999px;padding:0 16px;min-height:46px}
 .search input{flex:1;background:none;border:0;font-size:16px;outline:none;min-height:44px}
@@ -103,6 +103,17 @@ nav.top .lk button:hover{color:var(--ink)}
 
 /* how it works */
 .how{padding-block:30px 10px}
+.band-top{background:var(--band-top);box-shadow:0 0 0 100vmax var(--band-top);clip-path:inset(0 -100vmax)}
+.how{background:var(--band-about);box-shadow:0 0 0 100vmax var(--band-about);clip-path:inset(0 -100vmax);padding-bottom:40px}
+footer{background:var(--band-foot);box-shadow:0 0 0 100vmax var(--band-foot);clip-path:inset(0 -100vmax)}
+/* maroon palettes */
+body.pal-frame{--marq1:#8f1d2f;--marq2:#4d0c18;--toolbg:rgba(77,12,24,.95);--qvbg:#3a0a14;--band-foot:#33070f}
+body.pal-bands{--marq1:rgba(92,26,59,.9);--marq2:rgba(28,10,20,.97);--toolbg:rgba(77,12,24,.95);--qvbg:#3a0a14;--band-top:#5e1120;--band-about:#4d0c18;--band-foot:#33070f}
+body.pal-bands .marq{box-shadow:0 0 0 10px #3d0912,0 0 0 12px #7a2434,0 30px 80px -30px rgba(0,0,0,.6)}
+/* maroon-led, wine-rose shade (default) */
+body.pal-maroon{--wine:#45101d;--deep:#5c1829;--plum:#8e2a47;--line:#873049;--rose:#ec9fa6;--rose2:#ffdcd8;--muted:#e3b8c2;--marq1:#9c2f4d;--marq2:#561428;--toolbg:rgba(69,16,29,.95);--qvbg:#521526;--band-foot:#320a15}
+body.pal-maroon .marq{box-shadow:0 0 0 10px #320a15,0 0 0 12px var(--line),0 30px 80px -30px rgba(0,0,0,.55)}
+body.pal-maroon .bar{background:linear-gradient(180deg,rgba(255,220,216,.6),rgba(236,159,166,.15))}
 .how h2{font:italic 500 38px "Bodoni Moda",Didot,Georgia,serif;text-align:center;margin:0 0 14px}
 .about{max-width:62ch;margin:0 auto;text-align:center;color:var(--muted);font-size:17px}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
@@ -111,7 +122,7 @@ nav.top .lk button:hover{color:var(--ink)}
 .step p{margin:0;color:var(--muted)}
 
 /* quick view */
-dialog{border:1px solid var(--line);border-radius:6px;background:var(--deep);color:var(--ink);padding:0;width:min(880px,calc(100vw - 24px));max-height:calc(100vh - 32px);box-shadow:0 30px 90px -20px rgba(0,0,0,.8),0 0 60px -20px rgba(227,154,152,.5)}
+dialog{border:1px solid var(--line);border-radius:6px;background:var(--qvbg);color:var(--ink);padding:0;width:min(880px,calc(100vw - 24px));max-height:calc(100vh - 32px);box-shadow:0 30px 90px -20px rgba(0,0,0,.8),0 0 60px -20px rgba(227,154,152,.5)}
 dialog::backdrop{background:rgba(10,3,7,.75)}
 .qv{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
 .qv .photo{aspect-ratio:3/4;height:100%}
@@ -139,7 +150,8 @@ footer a{color:var(--rose2)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
-<body data-updated="27 Dec 2026">
+<body class="pal-maroon" data-updated="27 Dec 2026">
+<div class="band-top">
 <nav class="top wrap" aria-label="Main">
   <span class="logo"><span class="mono">GG</span>Glow Gully</span>
   <div class="lk">
@@ -158,6 +170,7 @@ footer a{color:var(--rose2)}
     <div id="hero"></div>
   </div>
 </header>
+</div>
 
 <section id="shop" aria-label="All products">
   <div class="tools">
