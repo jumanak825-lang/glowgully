@@ -1,19 +1,19 @@
-"""Glow Gully 'Night rose' look, shared by reels and carousels:
-deep wine background with a rose glow, rose-gold Marcellus lettering, glowing product card."""
+"""Glow Gully 'Bordeaux & blush' look, shared by reels and carousels (matches the website):
+Bordeaux background with a soft pink glow, blush-white Bodoni lettering, pink accents, square buttons."""
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 from .config import FONTS
 
-# Maroon-led, wine-rose shade (matches the website)
-WINE = (69, 16, 29)        # base maroon  #45101d
-GLOW = (142, 42, 71)       # wine-rose glow  #8e2a47
-PANEL = (82, 21, 38)       # #521526
-LINE = (135, 48, 73)       # #873049
-ROSE_TOP = (255, 220, 216) # #ffdcd8
-ROSE_BOT = (236, 159, 166) # #ec9fa6
-BLUSH = (248, 230, 234)
-MUTED = (227, 184, 194)    # #e3b8c2
-DARK = (50, 10, 21)
+# Bordeaux & blush (same values as the website's CSS variables)
+WINE = (74, 15, 31)         # Bordeaux        --bx   #4a0f1f
+GLOW = (104, 30, 52)        # soft pink glow over Bordeaux
+PANEL = (88, 20, 38)
+LINE = (128, 52, 72)
+ROSE_TOP = (251, 238, 240)  # blush white     --onbx #fbeef0
+ROSE_BOT = (242, 195, 203)  # pink accent     --pink #f2c3cb
+BLUSH = (245, 226, 227)     # blush           --blush #f5e2e3
+MUTED = (223, 181, 189)     # muted pink      --onbx-m #dfb5bd
+DARK = (46, 9, 18)          # deep Bordeaux   --bx3  #2e0912
 
 
 def serif(size: int) -> ImageFont.FreeTypeFont:
@@ -92,12 +92,12 @@ def text_lines(img, lines, font, top, gradient=False, color=ROSE_TOP, spacing=1.
 
 
 def pill(img, text, cy, font, rose=True, pad_x=34, pad_y=14) -> None:
-    """rose=True: rose-gold pill with dark text. rose=False: dark panel with rose outline."""
+    """rose=True: blush button with Bordeaux text. rose=False: dark panel with pink outline."""
     draw = ImageDraw.Draw(img)
     tw = draw.textlength(text, font=font)
     x0, x1 = (img.width - tw) / 2 - pad_x, (img.width + tw) / 2 + pad_x
     y0, y1 = cy - font.size / 2 - pad_y, cy + font.size / 2 + pad_y + 6
-    r = 6
+    r = 2  # square-cornered, like the site's buttons
     if rose:
         draw.rounded_rectangle((x0, y0, x1, y1), r, fill=ROSE_TOP)
         fg = DARK

@@ -1,4 +1,4 @@
-"""Carousel slides (1080x1350, 4:5 - the tallest size Instagram feed shows) in the Night rose look.
+"""Carousel slides (1080x1350, 4:5 - the tallest size Instagram feed shows) in the Bordeaux & blush look.
 Same script as the reel: hook, 3 points, call to action."""
 from pathlib import Path
 
