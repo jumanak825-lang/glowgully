@@ -1,0 +1,77 @@
+# ---------------------------------------------------------------
+#  Insta affiliate bot - settings you can change without coding
+# ---------------------------------------------------------------
+
+niche: "beauty and skincare"
+market: "India"
+page_name: "Beauty Finds"          # shown on your link-in-bio page
+
+# How many products the agent researches per run, and how many become drafts
+candidates_per_run: 4
+drafts_per_run: 1                  # 1 draft emailed to you per run (runs daily)
+approval_expiry_hours: 48          # unanswered drafts are dropped after this
+
+# Brands the agent may pick from. Keep ONLY brands whose affiliate programme
+# you have joined (directly, or through Cuelinks / EarnKaro / INRDeals / vCommission).
+brands:
+  - Minimalist
+  - Plum
+  - Mamaearth
+  - The Derma Co
+  - Dot & Key
+  - Foxtale
+  - Pilgrim
+  - WOW Skin Science
+  - mCaffeine
+  - SUGAR Cosmetics
+  - Deconstruct
+  - Re'equil
+
+# Turning a product URL into YOUR affiliate link.
+#   {url}     = product URL as-is      {url_enc} = URL-encoded product URL
+#   {SOMETHING_IN_CAPS} = read from a GitHub secret / .env with that name
+# The first rule whose domain appears in the product URL wins; "default" is used otherwise.
+# Leave a brand out and you can simply paste the link in your approval reply:  YES https://your-link
+affiliate_links: {}
+#  examples (remove the # to use):
+#  amazon.in: "{url}?tag={AMAZON_TAG}"
+#  default: "https://linksredirect.com/?cid={CUELINKS_CID}&source=linkkit&url={url_enc}"
+
+# Voice (free Microsoft neural voices). Other English-India voice: en-IN-PrabhatNeural
+tts_voice: "en-IN-NeerjaNeural"
+tts_rate: "+8%"
+
+# Legal disclosures - required on EVERY post (ASCI + CCPA). Do not remove.
+disclosure_video: "AD  |  Affiliate link  |  AI voice"
+disclosure_caption: "#ad #affiliate - I earn a commission if you buy through my link, at no extra cost to you. Voiceover is AI-generated. Product details are from the brand's official page."
+
+# Tell Instagram the reel contains AI-generated content (AI voice) via the API flag
+ai_label_api_flag: true
+graph_api_version: "v23.0"
+
+# Phrases that are never allowed in scripts/captions (Indian ad law for cosmetics).
+# Regular expressions, case-insensitive.
+banned_claims:
+  - '\bcur(e|es|ed|ing)\b'
+  - '\bheal(s|ed|ing)?\b'
+  - '\bpermanent(ly)?\b'
+  - '\bguarantee(d|s)?\b'
+  - '\b100\s?%'
+  - '\bmiracle'
+  - '\bovernight\b'
+  - '\bno side[- ]effects?\b'
+  - '\b(chemical|toxin)[- ]free\b'
+  - '\bclinically (proven|tested)\b'
+  - '\b(dermatologist|doctor)[- ]?(recommended|approved)\b'
+  - '\bfair(ness|er)\b'
+  - '\bwhiten'
+  - '\bskin[- ]lighten'
+  - '\blighten(s|ing)? (your )?skin\b'
+  - '\b(re)?grow(s|th)? (new )?hair\b'
+  - '\bhair regrowth\b'
+  - '\b(no\.?\s?1|#1|number one|best) in india\b'
+  - '\bcheapest\b'
+  - "\\bI(?:'ve| have)? (tried|used|been using)\\b"
+  - '\bI use\b'
+  - '\bmy (skin|face|hair|routine|favou?rite)\b'
+  - '\b(treats?|treatment for|prevents?) (acne|eczema|psoriasis|disease|infection|hair ?fall|dandruff)\b'
